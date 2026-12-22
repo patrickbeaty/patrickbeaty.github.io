@@ -10,7 +10,7 @@
       --accent-blue: #1e5fa3;  /* Medium blue */
       --accent-yellow: #f2c94c;/* Warm gold/yellow */
       --bg: #ffffff;
-      --bg-alt: #f0f2f5;       /* Soft gray */
+      --bg-alt: #f4f6f9;       /* Soft cool gray */
       --text: #22262a;         /* Dark gray */
       --text-muted: #555c63;   /* Medium gray */
       --border: #d0d7de;       /* Light gray border */
@@ -88,8 +88,19 @@
       padding: 4.5rem 1.5rem;
     }
 
+    /* Lat/Lon Graticule Grid on alternating even sections (#research & #publications) */
     section:nth-child(even) {
       background-color: var(--bg-alt);
+      background-image:
+        linear-gradient(to right, rgba(0, 51, 102, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 51, 102, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Solid white on #future-projects and #teaching */
+    #future-projects,
+    #teaching {
+      background-color: var(--bg);
     }
 
     .container {
@@ -125,7 +136,23 @@
       color: var(--accent-blue);
     }
 
-    /* Hero / About */
+    /* Hero / About (Dark Navy Gradient) */
+    #about {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(242, 201, 76, 0.14), transparent 45%),
+        linear-gradient(135deg, #002244 0%, #003366 60%, #10467e 100%);
+      color: #f0f4f8;
+    }
+
+    #about h1,
+    #about p {
+      color: #f0f4f8;
+    }
+
+    #about .subtitle {
+      color: var(--accent-yellow);
+    }
+
     .hero {
       display: grid;
       grid-template-columns: 220px 1fr;
@@ -174,7 +201,7 @@
       font-size: 0.88rem;
       font-weight: 700;
       text-decoration: none;
-      border: 1px solid var(--primary);
+      border: 1px solid #ffffff;
       color: var(--primary);
       background: #ffffff;
       transition: all 0.2s ease;
@@ -187,15 +214,15 @@
     }
 
     .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      color: var(--primary);
     }
 
     .btn-primary:hover {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #ffffff;
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--primary);
     }
 
     /* Cards Grid (Research & Future Projects) */
@@ -475,5 +502,3 @@
 
 </body>
 </html>
-
-```
