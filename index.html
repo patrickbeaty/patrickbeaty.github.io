@@ -248,15 +248,25 @@
 
     .pub-list {
       list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
     .pub-item {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 51, 102, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
     }
 
-    .pub-item:last-child {
-      border-bottom: none;
+    .pub-item:hover {
+      transform: translateY(-3px);
+      border-top-color: var(--accent-yellow);
+      box-shadow: 0 6px 14px rgba(0, 51, 102, 0.1);
     }
 
     .pub-title {
@@ -267,7 +277,7 @@
     .pub-authors {
       font-size: 0.95rem;
       color: var(--text-muted);
-      margin: 0.2rem 0;
+      margin: 0.25rem 0;
     }
 
     .pub-venue {
@@ -412,6 +422,12 @@
           <div class="pub-authors"><strong>Beaty, P. T.</strong> and J. E. Martin</div>
           <div class="pub-venue">Monthly Weather Review. (In preparation.)</div>
         </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Coinciding and overlapping marine heatwaves, humid heat outbreaks, and extreme precipitation events in the southeastern United States: ERA5 composites and the role of the Bermuda High.</div>
+          <div class="pub-authors"><strong>Beaty, P. T.</strong>, S. M. Milrad, K. G. Orletski, and S. E. Stone</div>
+          <div class="pub-venue">Journal of Climate. (In preparation.)</div>
+        </li>
         
         <li class="pub-item">
           <div class="pub-title">Coinciding and overlapping marine heatwaves, humid heat outbreaks, and extreme precipitation events in the southeastern United States: Background and 23-year climatology.</div>
@@ -431,7 +447,7 @@
         <li class="pub-item">
           <div class="pub-title">An Unusual Case of Rapid Cyclogenesis in the Northeast Pacific Basin. Overview and Piecewise PV Inversion.</div>
           <div class="pub-authors"><strong>Beaty, P. T.</strong>, J. E. Martin, A. C. Winters, and G. M. Lackmann</div>
-          <div class="pub-venue">Monthly Weather Review, 153, 1625–1649, <a href=https://doi.org/10.1175/MWR-D-24-0198.1.>https://doi.org/10.1175/MWR-D-24-0198.1.</a></div>
+          <div class="pub-venue">Monthly Weather Review, 153, 1625–1649, <a href="https://doi.org/10.1175/MWR-D-24-0198.1" target="_blank" rel="noopener">https://doi.org/10.1175/MWR-D-24-0198.1</a>.</div>
         </li>
       </ul>
     </div>
@@ -459,3 +475,5 @@
 
 </body>
 </html>
+
+```
