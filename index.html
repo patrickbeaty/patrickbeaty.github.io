@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Beaty | Atmospheric Science & Meteorology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0b2e59;      /* Deep atmospheric navy */
+      --accent: #1d6fa5;       /* Storm blue */
+      --bg: #ffffff;
+      --bg-alt: #f4f7fa;
+      --text: #1f2933;
+      --text-muted: #52606d;
+      --border: #dce3ea;
+      --max-width: 1000px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Layout & Sections */
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    section:nth-child(even) {
+      background-color: var(--bg-alt);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Merriweather', serif;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    /* Hero / About */
+    .hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .profile-pic {
+      width: 220px;
+      height: 220px;
+      border-radius: 12px;
+      object-fit: cover;
+      background-color: #dce3ea;
+      border: 3px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Cards Grid (Research & Future Projects) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(11, 46, 89, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(11, 46, 89, 0.08);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e6f0f8;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Publications List */
+    .pub-year {
+      font-family: 'Merriweather', serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .pub-list {
+      list-style: none;
+    }
+
+    .pub-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-item:last-child {
+      border-bottom: none;
+    }
+
+    .pub-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pub-authors {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0.2rem 0;
+    }
+
+    .pub-venue {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #dce3ea;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #90caf9;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+      .social-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <a href="#about" class="nav-brand">Beaty Research Group</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#future-projects">Future Projects</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container hero">
+      <!-- Replace this div with: <img src="assets/headshot.jpg" alt="Dr. Beaty" class="profile-pic"> -->
+      <div class="profile-pic">Your Photo<br>(assets/headshot.jpg)</div>
+      <div class="hero-text">
+        <h1>Dr. Beaty</h1>
+        <p class="subtitle">Faculty Member, College of Aviation • Embry-Riddle Aeronautical University</p>
+        <p>
+          My research bridges synoptic and dynamic meteorology, regional climate extremes, numerical weather prediction (WRF, MPAS), and machine learning. I investigate how compound marine heatwaves, humid heat outbreaks, and extreme precipitation events evolve across the Southeastern United States and mid-latitude storm tracks.
+        </p>
+        <div class="social-links">
+          <a href="mailto:your.email@erau.edu" class="btn btn-primary">Email</a>
+          <a href="https://scholar.google.com/" class="btn" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://orcid.org/" class="btn" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://github.com/" class="btn" target="_blank" rel="noopener">GitHub</a>
+          <a href="assets/cv.pdf" class="btn" target="_blank" rel="noopener">CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current Research Section -->
+  <section id="research">
+    <div class="container">
+      <h2>Research Themes</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Climatology</span>
+          <h3>Compound Heat & Precipitation Extremes</h3>
+          <p>
+            Constructing multi-decadal climatologies (2002–2024) of overlapping marine heatwaves, humid heat outbreaks, and 24-hour extreme precipitation events across the Southeastern US, alongside 1985–2025 daily wet bulb globe temperature (WBGT) exceedance analyses using ERA5-Land.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="tag">Modeling & AI</span>
+          <h3>Numerical Modeling & Deep Learning</h3>
+          <p>
+            Leveraging WRF v4.6 sensitivity simulations, MPAS-Atmosphere/Ocean frameworks, and U-Net convolutional neural networks to generate spatial probability maps of compound outbreaks from hourly ERA5 synoptic predictors.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="tag">Applied Meteorology</span>
+          <h3>Severe Storms, Acoustics & Urban Heat</h3>
+          <p>
+            Examining extratropical cyclogenesis and diabatic storm dynamics, mapping state-by-state variations in thunderstorm speed of sound using ERA5 warm-season profiles, and investigating urban heat island regimes around Daytona Beach, Florida.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Future Projects Section -->
+  <section id="future-projects">
+    <div class="container">
+      <h2>Future Research Projects</h2>
+      <p style="max-width: 750px; color: var(--text-muted);">
+        I am actively developing new interdisciplinary projects and welcoming inquiries from motivated undergraduate and graduate students interested in synoptic meteorology, modeling, and climate data science.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Upcoming Proposal</span>
+          <h3>Marine Heatwaves & Extratropical Cyclogenesis</h3>
+          <p>
+            Investigating how underlying marine heatwaves influence extratropical cyclone development across the North Pacific and North Atlantic basins (1985–2026) under ENSO, PDO, and NAO variability, combining WRF experiments with AIWP vs. NWP forecast evaluations.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="tag">Undergraduate Research</span>
+          <h3>Weather Station Substitution Radius</h3>
+          <p>
+            Co-advised with Mathematics faculty at Embry-Riddle, this project quantifies the optimal spatial radius within which neighboring weather stations can substitute for malfunctioning sensors without sacrificing observational data accuracy.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications Section -->
+  <section id="publications">
+    <div class="container">
+      <h2>Publications</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        Selected peer-reviewed articles and manuscripts in preparation. For a complete list, see <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>.
+      </p>
+
+      <div class="pub-year">In Preparation / Under Review</div>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <div class="pub-title">Compound Marine Heatwave, Humid Heat, and Extreme Precipitation Outbreaks in the Southeastern United States</div>
+          <div class="pub-authors"><strong>Beaty, [First Initial].</strong>, et al.</div>
+          <div class="pub-venue">Manuscript in preparation, 2026.</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-title">Diabatic Dynamics and Synoptic Environments of Type C Extratropical Cyclones</div>
+          <div class="pub-authors"><strong>Beaty, [First Initial].</strong>, et al.</div>
+          <div class="pub-venue">Manuscript in preparation, 2026.</div>
+        </li>
+      </ul>
+
+      <div class="pub-year">Selected Peer-Reviewed Publications</div>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <div class="pub-title">[Add Publication Title Here]</div>
+          <div class="pub-authors">Author A, <strong>Beaty, [First Initial].</strong>, Author C.</div>
+          <div class="pub-venue">Journal Name, Vol(Issue), Pages, Year. <a href="#">[DOI]</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Teaching Section -->
+  <section id="teaching">
+    <div class="container">
+      <h2>Teaching & Mentoring</h2>
+      <p>
+        In the College of Aviation at Embry-Riddle Aeronautical University, I teach undergraduate courses in meteorology and atmospheric science. My teaching approach emphasizes accessibility, active learning (including structured <em>Think Aloud</em> weather forecast discussions), and scaffolding analytical inquiry to help undergraduates transition into independent research.
+      </p>
+      <ul style="margin-left: 1.5rem; margin-top: 0.75rem; color: var(--text);">
+        <li>Weather Instrumentation & Surface Station Analysis</li>
+        <li>Satellite & Radar Remote Sensing</li>
+        <li>Atmospheric Composition, Radiation & Dynamic Meteorology</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Dr. Beaty • Embry-Riddle Aeronautical University • Built with HTML/CSS and hosted on GitHub Pages.</p>
+  </footer>
+
+</body>
+</html>
